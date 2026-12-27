@@ -427,9 +427,9 @@ def cardiac_phase(data, slice_timings, n_scans, t_r, peaks=None, fs=None, **kwar
             else:
                 next_peak = next_card_peaks[0][0]
                 t2 = card_peaks_sec[next_peak]
-            phase_card_crSlice[j_scan] = (
-                2 * np.math.pi * (times_crSlice[j_scan] - t1)
-            ) / (t2 - t1)
+            phase_card_crSlice[j_scan] = (2 * np.pi * (times_crSlice[j_scan] - t1)) / (
+                t2 - t1
+            )
         phase_card[:, i_slice] = phase_card_crSlice
 
     return data, phase_card
