@@ -370,7 +370,7 @@ def respiratory_phase(data, n_scans, slice_timings, t_r, fs=None, **kwargs):
             thisBin = np.argmin(abs(data[iphys] - resp_hist_bins))
             numerator = np.sum(resp_hist[0:thisBin])
             phase_resp_crSlice[j_scan] = (
-                np.math.pi * np.sign(resp_diff[iphys]) * (numerator / len(data))
+                np.pi * np.sign(resp_diff[iphys]) * (numerator / len(data))
             )
 
         phase_resp[:, i_slice] = phase_resp_crSlice
